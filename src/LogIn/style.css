@@ -1,0 +1,210 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                url('../images/659780865_1193751439309580_8765576357923661772_n.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Header Styling - Fixed positioning to avoid overlap */
+header {
+    position: absolute;
+    top: 8vh; /* Moved up slightly */
+    text-align: center;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    z-index: 10;
+}
+
+header img {
+    margin-bottom: 8px;
+    height: 55px; /* Slightly smaller */
+    width: auto;
+}
+
+header h1 {
+    color: white;
+    font-size: 22px; /* Smaller to fit better */
+    font-weight: normal;
+    font-style: italic;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    line-height: 1.2;
+}
+
+header h1 b {
+    color: #facc15;
+}
+
+/* Glass Login Box - Added margin-top to push down */
+main {
+    z-index: 20;
+    margin-top: 60px; /* Push panel down away from header */
+}
+
+main section {  
+    background: rgba(248, 248, 248, 0.648);
+    padding: 35px 40px;
+    border-radius: 20px;
+    width: 400px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: none;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #1e3a8a;
+    width: 90px;
+    margin: 0 auto 25px auto;
+}
+
+/* Form Elements */
+form {
+    text-align: left;
+}
+
+form div {
+    margin-bottom: 12px;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 1px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    outline: none;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+input::placeholder {
+    color: #bbb;
+}
+
+/* Submit Button */
+button {
+    width: 100%;
+    background-color: #3d3d22;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background 0.3s;
+    text-transform: uppercase;
+    margin-top: 25px;
+}
+
+button:hover {
+    background-color: #2a2a17;
+}
+
+/* Style for the input when there is an error */
+input.error-border {
+    border: 2px solid #ef4444 !important;
+    background-color: #fef2f2;
+}
+
+/* Style for the error message text */
+.error-text {
+    color: #ef4444;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 5px;
+    display: none;
+}
+
+/* Container to hold both input and eye */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 40px !important;
+}
+
+.field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 15px;
+    top: 38px; /* Adjusted from 45px to 38px for better alignment */
+    cursor: pointer;
+    z-index: 50;
+    user-select: none;
+    padding: 5px;
+}
+
+input#password {
+    padding-right: 45px !important;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-height: 700px) {
+    header {
+        top: 4vh;
+    }
+    
+    header img {
+        height: 45px;
+    }
+    
+    header h1 {
+        font-size: 18px;
+    }
+    
+    main {
+        margin-top: 40px;
+    }
+    
+    main section {
+        padding: 25px 35px;
+    }
+}

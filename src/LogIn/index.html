@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Pambayang Dalubhasaan ng Marilao</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="../images/t7zKK-removebg-preview.png" alt="School Logo">        
+        <h1><i>Student <b>Discipline</b> Office</i></h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Admin Dashboard</h2>
+            <hr>
+            
+            <form>
+                <div class="field">
+                    <label for="username">Email</label><br>
+                    <input type="text" id="username" name="username" placeholder="admin_user">
+                    <p id="username-error" class="error-text">Please enter a username</p>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label><br>
+                    <input type="password" id="password" name="password" placeholder="••••••••">
+                    <p id="password-error" class="error-text">Please enter a password</p>
+                    <span id="togglePassword" class="toggle-eye">👁️</span>
+                </div>
+
+                <button type="submit">Log-in &rarr;</button>
+            </form>
+        </section>
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>

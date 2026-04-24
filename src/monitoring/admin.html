@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDO Admin Portal - Dashboard</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i data-lucide="shield-alert"></i></div>
+            <div class="brand-text">
+                <h1>DISCIPLINE</h1>
+                <p>Admin Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" id="nav-dashboard">
+                <i data-lucide="layout-grid"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" id="nav-students">
+                <i data-lucide="users"></i> Students
+            </a>
+            <a href="#" class="nav-link" id="nav-violations">
+                <i data-lucide="alert-triangle"></i> Violations
+            </a>
+            <a href="#" class="nav-link" id="nav-incidents">
+                <i data-lucide="file-warning"></i> Incident Reports
+            </a>
+            <a href="#" class="nav-link" id="nav-handbook">
+                <i data-lucide="book-open"></i> Handbook CMS
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../login/index.html" class="nav-link">
+                <i data-lucide="log-out"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <h2 class="page-title">Student Discipline Office</h2>
+            <div class="top-bar-actions">
+                <div class="notif-wrapper">
+                    <i data-lucide="bell"></i>
+                    <span class="notif-badge"></span>
+                </div>
+                <div class="user-profile-circle">AD</div>
+            </div>
+        </header>
+
+        <div class="content-viewport">
+
+            <div id="dashboard-view" class="view-section">
+                <div class="dashboard-header">
+                    <h3>Admin Dashboard</h3>
+                    <p>Overview of student discipline and activities</p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon-box bg-blue"><i data-lucide="database"></i></div>
+                        <span class="stat-label">Total Students</span>
+                        <h4 class="stat-number" id="stat-master-list">0</h4>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-box bg-yellow"><i data-lucide="clock"></i></div>
+                        <span class="stat-label">Pending Accounts</span>
+                        <h4 class="stat-number" id="stat-pending-accounts">0</h4>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-box bg-red"><i data-lucide="alert-circle"></i></div>
+                        <span class="stat-label">Account Violations</span>
+                        <h4 class="stat-number" id="stat-account-violations">0</h4>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-box bg-green"><i data-lucide="file-plus"></i></div>
+                        <span class="stat-label">New Reports</span>
+                        <h4 class="stat-number" id="stat-new-reports">0</h4>
+                    </div>
+                </div>
+                
+                <div class="widgets-grid">
+                    <section class="widget-card">
+                        <h5 class="widget-title">Incident Reports Breakdown</h5>
+                        <div style="width: 100%; max-width: 300px; margin: 0 auto;">
+                            <canvas id="incidentPieChart"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="widget-card">
+                        <h5 class="widget-title">Recent Reports</h5>
+                        <div id="recent-activity-list">
+                            <div class="notification-empty" style="padding: 20px 0;">
+                                <i data-lucide="info" style="width: 32px; height: 32px; color: #cbd5e1; margin-bottom: 8px;"></i>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">No recent activity recorded.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="students-view" class="view-section" style="display: none;">
+                <div class="management-header">
+                    <h3>Student Record</h3>
+                    <div class="header-actions">
+                        <input type="file" id="csv-import-input" accept=".csv, .xlsx, .xls" style="display: none;">
+                        <button class="primary-btn" id="btn-import-csv">
+                            <i data-lucide="file-spreadsheet"></i> Import CSV Masterlist
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-tabs" id="student-tabs">
+                        <button class="tab-btn active">Active <span class="badge">0</span></button>
+                        <button class="tab-btn">Pending <span class="badge">0</span></button>
+                        <button class="tab-btn">Inactive <span class="badge">0</span></button>
+                    </div>
+
+                    <div class="table-filters">
+                        <div class="search-wrapper">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" placeholder="Search by name or ID..." class="search-field" id="student-search">
+                        </div>
+                        <select id="student-course-filter" class="dept-select">
+                            <option value="">All Courses</option>
+                            <option value="BS Entrepreneurship">BS Entrepreneurship</option>
+                            <option value="BS Information Technology">BS Information Technology</option>
+                            <option value="BS Computer Science">BS Computer Science</option>
+                            <option value="BS Hospitality Management">BS Hospitality Management</option>
+                            <option value="BS Tourism Management">BS Tourism Management</option>
+                            <option value="BS Office Administration">BS Office Administration</option>
+                            <option value="BS Early Childhood Education">BS Early Childhood Education</option>
+                            <option value="BT Livelihood Education">BT Livelihood Education</option>
+                        </select>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="violations-view" class="view-section" style="display: none;">
+                <div class="management-header">
+                    <h3>Violations</h3>
+                    <div class="header-actions">
+                        <button class="primary-btn" id="open-add-violation"><i data-lucide="plus"></i> Add Violation</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-tabs" id="violation-tabs">
+                        <button class="tab-btn active">All Students</button>
+                        <button class="tab-btn">With Violations</button>
+                        <button class="tab-btn">Clear Students</button>
+                    </div>
+
+                    <div class="table-filters">
+                        <div class="search-input">
+                            <i data-lucide="search"></i>
+                            <input type="text" placeholder="Search violations..." id="violation-search">
+                        </div>
+                        <select id="violation-course-filter" class="dept-select">
+                            <option value="">All Courses</option>
+                            <option value="BS Entrepreneurship">BS Entrepreneurship</option>
+                            <option value="BS Information Technology">BS Information Technology</option>
+                            <option value="BS Computer Science">BS Computer Science</option>
+                            <option value="BS Hospitality Management">BS Hospitality Management</option>
+                            <option value="BS Tourism Management">BS Tourism Management</option>
+                            <option value="BS Office Administration">BS Office Administration</option>
+                            <option value="BS Early Childhood Education">BS Early Childhood Education</option>
+                            <option value="BT Livelihood Education">BT Livelihood Education</option>
+                        </select>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student</th>
+                                <th>Violation</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="violation-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="incident-reports-view" class="view-section" style="display: none;">
+                <div class="management-header">
+                    <h3>Incident Reports</h3>
+                    <p>Manage reports submitted by students</p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-tabs" id="incident-tabs">
+                        <button class="tab-btn active">Pending</button>
+                        <button class="tab-btn">Approved</button>
+                        <button class="tab-btn">Resolved</button>
+                    </div>
+
+                    <div class="table-filters">
+                        <div class="search-wrapper">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" placeholder="Search by Reporter ID..." class="search-field" id="incident-search">
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date Reported</th>
+                                <th>Reported By</th>
+                                <th>Incident Details</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incident-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="handbook-cms-view" class="view-section" style="display: none;">
+                <div class="management-header">
+                    <div class="header-text">
+                        <h3>Handbook CMS</h3>
+                        <p class="sub-text">Add or update school policies</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="primary-btn" id="add-policy-btn">
+                            <i data-lucide="plus"></i> Add Policy
+                        </button>
+                    </div>
+                </div>
+                <div id="handbook-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="add-violation-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Add Violation</h3>
+                <button class="close-modal" id="close-violation-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Student ID (PDMID)</label>
+                    <input type="text" id="input_student_id" placeholder="Type Student ID..." autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" id="display_name" placeholder="Auto-filled" readonly style="background:#f0f0f0;">
+                </div>
+
+                <div class="form-group">
+                    <label>Course</label>
+                    <input type="text" id="display_course" placeholder="Auto-filled" readonly style="background:#f0f0f0;">
+                </div>
+
+                <div class="form-group">
+                    <label>Violation Type</label>
+                    <select id="select_violation_type">
+                        <option value="" disabled selected>Select Violation</option>
+                        <option value="Bullying">Bullying</option>
+                        <option value="Smoking">Smoking</option>
+                        <option value="Cheating">Cheating</option>
+                        <option value="Vandalism">Vandalism</option>
+                        <option value="Alcohol">Alcohol</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="input_description" placeholder="Details..." rows="3"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="cancel-btn" id="cancel-violation-btn">Cancel</button>
+                    <button id="btn_save_violation" class="primary-btn">Save Violation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-policy-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Add/Update Policy</h3>
+                <button class="close-modal" id="close-policy-modal">&times;</button>
+            </div>
+            <form id="add-policy-form">
+                <div class="form-row" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Policy Title</label>
+                        <input type="text" id="policy-title" placeholder="e.g., Uniform & Grooming" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Policy Icon</label>
+                        <select id="policy-icon" required>
+                            <option value="book-open" selected>Book</option>
+                            <option value="shield">Shield</option>
+                            <option value="alert-triangle">Warning</option>
+                            <option value="clock">Clock</option>
+                            <option value="users">Users</option>
+                            <option value="file-text">Document</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Subtitle (Brief Summary)</label>
+                    <input type="text" id="policy-subtitle" placeholder="A short summary..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Content</label>
+                    <textarea id="policy-content" placeholder="Detailed explanation of the rules..." rows="6" required></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" id="cancel-policy-btn">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Policy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script> lucide.createIcons(); </script>
+</body>
+</html>
